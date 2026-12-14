@@ -1,19 +1,20 @@
 # TIR-family evolution in Brassica rapa
 
-This repository follows the six Results sections. It starts from curated gene models, alignments, model fits and population summaries. The analysis scripts recalculate statistics from those inputs. The plotting scripts read the data used for the manuscript, so a new model fit cannot silently change a figure.
+The [Brassica-rapa-TNL](https://github.com/zbh200937/Brassica-rapa-TNL) repository contains the analysis and plotting code for *Lineage-specific selection and structural turnover of TIR-NLRs in the Brassica rapa pangenome*. The [v1.0.0 release](https://github.com/zbh200937/Brassica-rapa-TNL/releases/tag/v1.0.0) pairs this code with the [derived data](https://github.com/zbh200937/Brassica-rapa-TNL/releases/download/v1.0.0/Brassica-rapa-TNL-derived-data-v1.0.0.zip). The six numbered directories follow the Results sections. It starts from curated gene models, alignments, model fits and population summaries. The analysis scripts recalculate statistics from those inputs. The plotting scripts read the data used for the manuscript, so a new model fit cannot silently change a figure.
 
 ## Start here
 
-Run these commands from the repository root. The code is distributed separately from the processed inputs. For analysis and plotting, copy the `data/` and `estimates/` directories from the matching TNL_reproducibility archive into the repository root. Run the archive’s own verification step before copying. The default workflow then runs offline. Use a fresh Python environment for the pinned packages.
+Download the source code and the derived-data ZIP from the same release. Extract the data ZIP into the repository root so that `data/`, `estimates/` and `DATA_SHA256SUMS` are next to `run.sh`. In a fresh Python environment, run the following commands from that directory.
 
 ```sh
 bash run.sh verify
+shasum -a 256 -c DATA_SHA256SUMS
 python3 -m pip install -r requirements.txt
 Rscript --vanilla shared/check_packages.R
 bash run.sh all
 ```
 
-The reference environment used Python 3.14.6, R 4.5.3 and Bash. The first command uses only the Python standard library. For figures, install the packages listed in [R_packages.tsv](R_packages.tsv), the Arial font family and the `rsvg-convert` executable from librsvg. The chromosome tracks use ggideogram 0.6.2. The layout code uses ggalign 1.2.0.9000 (revision 81f417f54b73f34c96c155320c240be99eeb8088). The package check reports version differences. Font substitution and graphics library versions can change line breaks and text placement.
+The reference environment used Python 3.14.6, R 4.5.3 and Bash. The first two commands check the code and data separately. On Linux, `sha256sum -c DATA_SHA256SUMS` is equivalent to the second command. Once the software and data are installed, the default workflow runs offline. For figures, install the packages listed in [R_packages.tsv](R_packages.tsv), the Arial font family and the `rsvg-convert` executable from librsvg. The chromosome tracks use ggideogram 0.6.2. The layout code uses ggalign 1.2.0.9000 (revision 81f417f54b73f34c96c155320c240be99eeb8088). The package check reports version differences. Font substitution and graphics library versions can change line breaks and text placement.
 
 For a shorter run, choose an action and optionally one section.
 
@@ -33,15 +34,15 @@ A complete analysis also runs `check`. It compares selected estimates with study
 |---|---|---|---|---|
 | [01 Repertoire](01_repertoire/) | 1 | S1–S4 | 1–3 | Orthogroup accumulation, pairwise turnover, accession-label permutations and root expression |
 | [02 Phylogeny](02_phylogeny/) | 2 | S5 | 4 | Tree tip membership, domain alignments, C-JID fold criteria and short TIR models |
-| [03 Selection](03_selection/) | 3 | S6–S8 | 5–6 | Domain and pairing models, residue and surface statistics, BUSTED summaries, SOC3 diversity and gene orientation |
-| [04 Local history](04_local_history/) | 4 | S9–S11 | 7–8 | Matching of coding sequences, comparable codons and distances within local haplotypes |
+| [03 Selection](03_selection/) | 3 | S6–S8 | 5–6, 13–14 | Domain and pairing models, residue and surface statistics, BUSTED summaries, SOC3 diversity and gene orientation |
+| [04 Local history](04_local_history/) | 4 | S9–S11 | 7–8, 15 | Matching of coding sequences, comparable codons and distances within local haplotypes |
 | [05 Triplication](05_triplication/) | 5 | S12–S13 | 9–10 | RELAX contrasts by locus, cross-validated propensity estimates and population overlap |
-| [06 Resistance](06_resistance/) | 6 | S14–S15 | 11–12 | Paired domain contrasts, marker specificity and cohort-level tests |
+| [06 Resistance](06_resistance/) | 6 | S14–S15 | 11–12, 16 | Paired domain contrasts, marker specificity and cohort-level tests |
 
 Each numbered directory contains `analyse.sh`, `plot.sh` and the scripts they invoke. Shared plotting settings are in [shared/theme.R](shared/theme.R).
 
 - `data/shared/` contains the curated family catalogue, predicted coding and protein sequences, alignments, trees and common plotting data. Accession, gene, orthogroup and copy-series identifiers join data across sections.
-- The corresponding numbered subdirectory of `data/` holds the section inputs. `tables/` contains tab-delimited exports of the supplementary tables. [tables.tsv](tables.tsv) maps the 124 worksheets to 125 files. Table 5m has two column layouts, stored separately as `5m.tsv` and `5m_B.tsv`.
+- The corresponding numbered subdirectory of `data/` holds the section inputs. [supplementary_tables.tsv](supplementary_tables.tsv) connects the 16 supplementary tables to their input files. [tables.tsv](tables.tsv) lists all 125 tab-delimited analysis files in the `tables/` directories. File identifiers follow the analysis scripts.
 - `derived/` contains saved calculations. The R scripts read their inputs from the section tables, `plot_inputs/`, `inputs/`, `source/` and the shared data as appropriate. The nine protein views used in the figures are included.
 - `estimates/` holds reference copies of the 26 result tables regenerated by the analysis scripts. A fresh run writes to `output/01_repertoire/` through `output/06_resistance/`. Set the optional environment variable `FIGURE_AUTHOR` to sign the graphics with your own name. Each section exports its main and supplementary figures together. The export step uses Pillow and PyMuPDF to preserve the target resolution and page dimensions. Figures are written to `output/figures/` as SVG, PDF and PNG.
 

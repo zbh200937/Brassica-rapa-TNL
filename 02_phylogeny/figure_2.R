@@ -321,7 +321,7 @@ n39_2b <- fs_all %>%
 tier_cols <- c("Basal fold hit"="#D95636", "Basal candidate"="#1585B4",
                "Basal weak / ID"="#526C82", "Reference"="#94A6B6")
 # Only label the two fold candidates, the best weaker hits and the dual-NB comparison.
-# Coordinates and all identifiers remain in Table 4c.
+# Coordinates and identifiers are in data/02_phylogeny/tables/4c.tsv.
 labels_b <- bind_rows(bas_best,n39_2b) %>% filter(id_tag != "") %>%
   inner_join(tibble::tribble(
    ~id_tag,~left,~end,~level,
@@ -340,7 +340,7 @@ p_b <- ggplot() +
            fill = "#F8BD57", alpha = .29) +
   geom_vline(xintercept = 0.50, colour = "#94A3B8", linewidth = s$axis, linetype = "dashed") +
   geom_hline(yintercept = 70, colour = "#94A3B8", linewidth = s$axis, linetype = "dashed") +
-  # The individual reference lineages are reported in Table 4c.
+  # For reference lineages see data/02_phylogeny/tables/4c.tsv.
   geom_point(data=bg_df,aes(exp_tTM,local_aligned_pLDDT_med,colour="Reference"),
              size=1.16, shape=16, alpha=0.95) +
   geom_segment(data=labels_b,aes(x=exp_tTM,y=local_aligned_pLDDT_med,xend=end,yend=level),colour="#778DA2",linewidth=.18)+

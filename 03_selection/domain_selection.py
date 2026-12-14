@@ -78,7 +78,7 @@ def domain_effects():
 
 
 def h2h_partner_sensitivity():
-    """Supplementary Table 5u. Adjust domain models for strict H2H partner frequency."""
+    """Supplementary Table 13. Adjust domain models for strict H2H partner frequency."""
     counts = read("inputs/domain_counts.tsv")
     models = pd.read_csv(ROOT / "data/shared/catalog/models.tsv", sep="\t", na_values=".")
     models = models.loc[models.alignment_key.isin(counts.alignment_key)].copy()

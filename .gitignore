@@ -23,3 +23,4 @@ __pycache__/
 *.xlsx
 *.zip
 *.tar.gz
+/DATA_SHA256SUMS

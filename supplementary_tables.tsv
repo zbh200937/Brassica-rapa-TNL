@@ -1,0 +1,26 @@
+table	title	input_file
+1	TIR-family gene models in 33 assemblies	data/01_repertoire/tables/1b.tsv
+1	TIR-family gene models in 33 assemblies	data/02_phylogeny/tables/4f.tsv
+2	Positional copy series across assemblies	data/01_repertoire/tables/2b.tsv
+2	Positional copy series across assemblies	data/03_selection/inputs/domain_counts.tsv
+3	Root expression by receptor class	data/01_repertoire/tables/3a.tsv
+4	Phylogenetic distribution of 58 receptor lineages	data/02_phylogeny/tables/4a.tsv
+4	Phylogenetic distribution of 58 receptor lineages	data/02_phylogeny/tables/4c.tsv
+5	Deep-to-Crown contrasts in domain-specific selection	data/03_selection/tables/5q.tsv
+6	Sequence diversity in paired receptors	data/03_selection/tables/6c.tsv
+7	TNL divergence within lineages	data/04_local_history/tables/7a.tsv
+8	Flanking divergence between turnip and Chinese cabbage	data/04_local_history/tables/8d.tsv
+9	Partner retention after genome triplication	data/05_triplication/tables/9a.tsv
+10	A01-Pair-LF and A08-Pair-MF2 structures across 33 assemblies	data/05_triplication/tables/10c.tsv
+10	A01-Pair-LF and A08-Pair-MF2 structures across 33 assemblies	data/01_repertoire/tables/1a.tsv
+10	A01-Pair-LF and A08-Pair-MF2 structures across 33 assemblies	data/01_repertoire/tables/1b.tsv
+11	Domain diversity in A08-CR-a alleles	data/06_resistance/tables/11c.tsv
+11	Domain diversity in A08-CR-a alleles	data/06_resistance/tables/11i.tsv
+11	Domain diversity in A08-CR-a alleles	data/06_resistance/tables/11j.tsv
+12	Tag detection across cohorts	data/06_resistance/tables/12a.tsv
+13	Sensitivity of domain selection models to head-to-head pairing	data/03_selection/tables/5u.tsv
+14	Gene orientation at A08-RPP2 and A03-CSA1	data/03_selection/tables/6f.tsv
+14	Gene orientation at A08-RPP2 and A03-CSA1	data/03_selection/tables/6g.tsv
+14	Gene orientation at A08-RPP2 and A03-CSA1	data/01_repertoire/tables/1b.tsv
+15	Outgroup comparisons of divergent TNL series	data/04_local_history/tables/7g.tsv
+16	Positions of 44 Y635-10 markers in the A03 cluster	data/06_resistance/tables/12j.tsv
