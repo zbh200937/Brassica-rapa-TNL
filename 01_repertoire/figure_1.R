@@ -494,12 +494,12 @@ bin_df <- do.call(rbind, lapply(seq_len(nrow(chr_df)), function(i) {
 }))
 max_sqrt <- max(bin_df$SqrtDensity)
 
-loc_raw_ids <- c("I0002", "I0046", "FocBr1", "I0032", "I0036", "I0065", "I0047", "I0052")
+loc_raw_ids <- c("I0002", "I0005", "I0046", "I0032", "I0036", "I0065", "I0047", "I0052")
 loc_df <- data.frame(
-  Chr   = c("A01", "A03", "A03", "A03", "A03", "A08", "A08", "A08"),
-  Pos   = c(1.189, 3.788, 23.303, 24.371, 24.997, 14.869, 15.518, 19.030) * 1e6,
+  Chr   = c("A01", "A01", "A03", "A03", "A03", "A08", "A08", "A08"),
+  Pos   = c(1.189, 5.396, 3.788, 24.371, 24.997, 14.869, 15.518, 19.030) * 1e6,
   Label = ifelse(loc_raw_ids %in% names(int_map), unname(int_map[loc_raw_ids]), loc_raw_ids),
-  Face  = c("plain", "plain", "italic", "plain", "plain", "plain", "plain", "plain"),
+  Face  = rep("plain", 8L),
   stringsAsFactors = FALSE
 )
 

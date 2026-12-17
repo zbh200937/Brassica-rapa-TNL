@@ -89,7 +89,7 @@ z = dt("dual") %>%
   mutate(group = cladefactor(groupnames[clade])) %>%
   pivot_longer(c(groove, broad), names_to = "compartment", values_to = "score") %>%
   filter(!is.na(score)) %>%
-  mutate(comp = factor(compartment, levels = c("groove", "broad"), labels = c("Exposed β-motif",
+  mutate(comp = factor(compartment, levels = c("groove", "broad"), labels = c("LRR β-motif",
     "Broad surface")))
 set.seed(17)
 # Equal-width group slots with the observations to the right of their box.
@@ -110,7 +110,7 @@ hm = dt("homolog94") %>%
     "clusters" ~ paste("Clusters", paste0(coverage, "%")), TRUE ~ paste("Species mean", paste0(coverage,
     "%"))), test = factor(case, levels = rev(c("Unadjusted", "Clusters 40%", "Species mean 40%",
     "Clusters 70%", "Species mean 70%"))), ep = factor(endpoint, levels = c("groove", "broad",
-    "TIR"), labels = c("Exposed β-motif", "Broad surface", "TIR")), ci = qt(0.975, lineages -
+    "TIR"), labels = c("LRR β-motif", "Broad surface", "TIR")), ci = qt(0.975, lineages -
     1) * se)
 p_f = ggplot(hm, aes(beta, test, color = g)) + geom_vline(xintercept = 0, color = mid, linetype = 2,
   linewidth = s$axis) + geom_errorbar(aes(xmin = beta - ci, xmax = beta + ci), show.legend = FALSE,

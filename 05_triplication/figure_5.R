@@ -304,19 +304,19 @@ brk_r <- data.frame(
 
 # Legend for the three structural states.
 leg_col1 <- data.frame(
-  x0 = 52.2, y0 = c(10.7, 9.9, 9.1, 8.3),
-  lbl = c("Deep-1", "Basal-1", "Dual-NB", "Remnant"),
+  x0 = 46.8, y0 = c(10.7, 9.9, 9.1, 8.3),
+  lbl = c("Deep-1", "Basal-1", "Crown-04 (dual-NB)", "Remnant"),
   fill = c("#EE7866", "#EFA735", "#59AADE", "#F9CB81"),
   bcol = c("#E76C5E", "#DC9131", "#2783BE", "#DC9131")
 )
 leg_col2 <- data.frame(
-  x0 = 61.65, y0 = c(10.7, 9.9, 9.1, 8.3),
+  x0 = 62.0, y0 = c(10.7, 9.9, 9.1, 8.3),
   lbl = c("TIR", "NB-ARC", "LRR", "C-JID"),
   fill = unname(tnl_colours$dom_inlay[c("TIR", "NB-ARC", "LRR", "C-JID")]),
   bcol = rep("#334155", 4)
 )
 leg_col3 <- data.frame(
-  x0 = 69.8, y0 = c(10.7, 9.9, 9.1, 8.3, 7.5),
+  x0 = 70.1, y0 = c(10.7, 9.9, 9.1, 8.3, 7.5),
   lbl = c("Chinese cabbage", "Turnip", "East Asian leafy", "Oilseed", "Other"),
   fill = unname(morph_cols[c("Chinese cabbage", "Turnip", "East Asian leafy", "Oilseed", "Other")]),
   bcol = rep("#475569", 5)
@@ -389,14 +389,14 @@ p_a <- ggplot() +
   annotate("text", x = cc3_n35$x1 + 1.2, y = 18.15, label = "38 bp", hjust = 0, vjust = 0.5, size = s$legend / .pt, color = "#293D50", family = fam) +
   annotate("text", x = x_stage0 + 4.4 * sc_30, y = 18.20, label = "+5.1 kb", hjust = 0.5, vjust = 0.5, size = s$legend / .pt, color = "#475569", family = fam) +
   # Structural states and triplication events.
-  annotate("text", x = 52.2, y = 11.50, label = "Lineage",                hjust = 0, vjust = 0.5, size = 5.5 / .pt, color = "#64748B", family = fam) +
-  annotate("text", x = 61.65, y = 11.50, label = "Domains", hjust = 0, vjust = 0.5, size = 5.5 / .pt, color = "#64748B", family = fam) +
-  annotate("text", x = 69.8, y = 11.50, label = "Morphotype",             hjust = 0, vjust = 0.5, size = 5.5 / .pt, color = "#64748B", family = fam) +
+  annotate("text", x = 46.8, y = 11.50, label = "Lineage",                hjust = 0, vjust = 0.5, size = 5.5 / .pt, color = "#64748B", family = fam) +
+  annotate("text", x = 62.0, y = 11.50, label = "Domains", hjust = 0, vjust = 0.5, size = 5.5 / .pt, color = "#64748B", family = fam) +
+  annotate("text", x = 70.1, y = 11.50, label = "Morphotype",             hjust = 0, vjust = 0.5, size = 5.5 / .pt, color = "#64748B", family = fam) +
   geom_rect(data = leg_all, aes(xmin = x0, xmax = x0 + 0.73, ymin = y0 - 0.18, ymax = y0 + 0.18),
             fill = leg_all$fill, color = leg_all$bcol, linewidth = 0.18) +
   geom_text(data = leg_all, aes(x = x0 + 1.12, y = y0, label = lbl), hjust = 0, vjust = 0.5, size = 5.5 / .pt, color = "#334155", family = fam) +
-  annotate("rect", xmin = 52.2, xmax = 52.72, ymin = 7.32, ymax = 7.68, fill = "#CBD5E1", color = "#475569", linewidth = 0.18) +
-  annotate("text", x = 53.32, y = 7.5, label = "Flank anchor", hjust = 0, vjust = 0.5, size = 5.5 / .pt, color = "#475569", family = fam) +
+  annotate("rect", xmin = 46.8, xmax = 47.32, ymin = 7.32, ymax = 7.68, fill = "#CBD5E1", color = "#475569", linewidth = 0.18) +
+  annotate("text", x = 47.92, y = 7.5, label = "Flank anchor", hjust = 0, vjust = 0.5, size = 5.5 / .pt, color = "#475569", family = fam) +
   # 10. Calibrated native coordinate axes
   annotate("segment", x = x_stage0, xend = x_stage1, y = 3.88, yend = 3.88, color = "#475569", linewidth = 0.34) +
   geom_segment(data = t30, aes(x = x, xend = x, y = 3.88, yend = 3.66), color = "#475569", linewidth = 0.30) +

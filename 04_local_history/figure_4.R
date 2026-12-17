@@ -44,7 +44,8 @@ clade_cols <- tnl_colours$clade
 island_cols <- c(`A03-RPP2` = "#E35E50", `A08-RPP2` = "#856CC4", `A08-CR` = "#2783BE", `A03-CSA1/CHS3` = "#109F8C")
 
 pa_df <- read.delim(file.path(source_dir, "inputs", "scale.tsv")) %>%
-  mutate(scale_lbl = factor(scale, levels = c("Allelic_ortholog", "Paralog_tandem", "Paralog_interchrom_WGT"),
+  mutate(major_clade = ifelse(Lineage_ID == "N39", "Clade_C_Crown", major_clade),
+    scale_lbl = factor(scale, levels = c("Allelic_ortholog", "Paralog_tandem", "Paralog_interchrom_WGT"),
     labels = c("Allelic (57)", "Tandem (30)", "WGT (35)")), clade_lbl = factor(case_when(major_clade ==
     "Clade_C_Crown" ~ "Crown", major_clade == "Clade_B_Deep" ~ "Deep", major_clade == "Clade_A_Basal" ~
     "Basal", TRUE ~ "Short-TIR"), levels = c("Crown", "Deep", "Basal", "Short-TIR")))
@@ -231,15 +232,15 @@ p_c <- ggtree(tr, linewidth = 0.42, color = "#475569") %<+% tip_df + annotate("r
   color = "#334155", family = fam) + annotate("segment", x = 0.02 * max_x, xend = 0.02 * max_x +
   0.1, y = 0.65, yend = 0.65, color = "#334155", linewidth = 0.4) + annotate("text", x = 0.02 * max_x,
   y = 0.18, label = "0.1 substitutions/site", hjust = 0, vjust = 1, size = s$legend/.pt, color = "#334155",
-  family = fam) + annotate("text", x = 0.01 * max_x, y = 23.1, label = "A08-RPP2-Deep", hjust = 0,
+  family = fam) + annotate("text", x = 0.01 * max_x, y = 25.05, label = "A08-RPP2-Deep", hjust = 0,
   vjust = 0.5, size = s$compact/.pt, color = "#263F4C", family = fam) + scale_fill_manual(values = sp_cols,
   labels = c(`B. rapa` = expression(italic("B. rapa")), `B. oleracea` = expression(italic("B. oleracea")),
-    `B. nigra` = expression(italic("B. nigra")), Outgroup = "Outgroup"), name = NULL) + coord_cartesian(xlim = c(0,
-  max_x * 1.65), ylim = c(-0.45, 23.6), clip = "off") + theme_tree() + theme(legend.position = "inside",
-  legend.position.inside = c(0.13, 0.72), legend.background = element_blank(), legend.key = element_blank(),
-  legend.text = element_text(size = 5.5, face = "plain", color = "#304858", family = fam), legend.key.size = unit(1.96,
-    "mm"), legend.key.spacing.x = unit(1.35, "mm"), plot.margin = margin(2, 2, 0.5, 3.1, "mm")) +
-  guides(fill = guide_legend(ncol = 1, override.aes = list(size = 1.12)))
+    `B. nigra` = expression(italic("B. nigra")), Outgroup = expression(italic("B. oleracea")~"(display root)")), name = NULL) + coord_cartesian(xlim = c(0,
+  max_x * 1.65), ylim = c(-0.45, 25.55), clip = "off") + theme_tree() + theme(legend.position = "inside",
+  legend.position.inside = c(0.0, 0.945), legend.justification = c(0, 1), legend.background = element_blank(), legend.key = element_blank(),
+  legend.text = element_text(size = 5.5, face = "plain", color = "#304858", family = fam, margin = margin(l = 0.4, r = 1.5, unit = "mm")), legend.key.size = unit(1.85,
+    "mm"), legend.key.spacing.x = unit(0.8, "mm"), legend.key.spacing.y = unit(0.15, "mm"), plot.margin = margin(2, 2, 0.5, 3.1, "mm")) +
+  guides(fill = guide_legend(ncol = 2, byrow = TRUE, override.aes = list(size = 1.12)))
 
 # d. Each comparison is placed at the signed distance from the first focal coding boundary.
 pos <- read_results("matching") %>%

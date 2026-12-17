@@ -39,12 +39,24 @@ ref_lw <- s$axis
 clade_pal <- c(Crown = supp_col$blue, Deep = supp_col$coral, Basal = supp_col$gold, `Short-TIR` = supp_col$teal,
   TNP = supp_col$tnp)
 
-# PANEL a: 58-lineage copy-number SD vs max series LRR piN
-ls <- read.delim(file.path(rev_data, "lineage_copy_sd.tsv"))
-cs <- read.delim(file.path(rev_data, "LRR_ranks.tsv"))
-stopifnot(sum(!is.na(cs$aligned10_rank)) == 98, cs$aligned10_rank[cs$series == "A08-CR-a"] == 1)
+# PANEL a: 48-lineage clean single-identity copy-number SD vs max series LRR piN (Table S2)
+ls <- read.delim(file.path(rev_data, "lineage_copy_sd.tsv")) %>%
+  mutate(major_clade = ifelse(Lineage_ID == "N39", "Clade_C_Crown", major_clade))
+t2b <- read.delim(file.path(base_dir, "data/01_repertoire/tables/2b.tsv"))
+rev_lin <- setNames(names(lin_map), unname(lin_map))
+cs <- t2b %>%
+  filter(tolower(as.character(mixed_identity)) == "false", !is.na(LRR_piN)) %>%
+  mutate(Lineage_ID = unname(rev_lin[modal_lineage]))
+cs_ge10 <- cs %>% filter(n_carriers >= 10) %>% arrange(desc(LRR_piN))
+stopifnot(
+  nrow(cs) == 137L,
+  n_distinct(cs$Lineage_ID) == 48L,
+  nrow(cs_ge10) == 78L,
+  cs_ge10$copy_series[1] == "A08-CR-a",
+  abs(cs_ge10$LRR_piN[1] - 0.22020) < 1e-6,
+  abs(max(cs$LRR_piN[cs$modal_lineage == "Crown-13"]) - 0.08580) < 1e-6
+)
 lrr_max <- cs %>%
-  filter(!is.na(LRR_piN)) %>%
   group_by(Lineage_ID) %>%
   summarise(max_LRR_piN = max(LRR_piN, na.rm = TRUE), .groups = "drop")
 

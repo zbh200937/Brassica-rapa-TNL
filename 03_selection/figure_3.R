@@ -88,7 +88,7 @@ p_b = ggplot() + annotate("segment", x = 1.865, xend = 1.865, y = 0.54, yend = 3
 common = dt("matched_LRR") %>%
   filter(contrast == "Common_21", panel == "full_48971") %>%
   mutate(site = factor(series, levels = c("A09-L50-b", "A08-SOC3", "A07-L12-a")), region = factor(region,
-    levels = c("all_strict_LRR", "exposed_beta_motif"), labels = c("Strict LRR", "Exposed β-motif")),
+    levels = c("all_strict_LRR", "exposed_beta_motif"), labels = c("Strict LRR", "LRR β-motif")),
     grp = ifelse(series == "A08-SOC3", "Isolated", "Opposed"), lab = sprintf("%.2f%%", Hamming_pct))
 p_c = ggplot(common, aes(Hamming_pct, site)) + geom_col(aes(fill = grp), width = 0.49, colour = NA,
   linewidth = 0.23) + geom_errorbar(aes(xmin = leave_one_min_pct, xmax = leave_one_max_pct), orientation = "y",

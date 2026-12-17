@@ -202,25 +202,25 @@ nd <- ape::getMRCA(tr,focal_tips)
 stopifnot(tr$node.label[nd-length(tr$tip.label)]=="66")
 y_hap <- ggtree(tr)$data %>% filter(label %in% focal_tips) %>% pull(y)
 p_c <- ggtree(tr, linewidth = 0.40, color = "#334155") %<+% tip_df +
-  annotate("rect",xmin=max_x*.40,xmax=max_x*1.08,ymin=min(y_hap)-.45,ymax=max(y_hap)+.45,fill="#FDEBCC",colour=NA)+
-  annotate("segment",x=max_x*1.08,xend=max_x*1.08,y=min(y_hap)-.45,yend=max(y_hap)+.45,
+  annotate("rect",xmin=max_x*.40,xmax=max_x*1.16,ymin=min(y_hap)-.45,ymax=max(y_hap)+.45,fill="#FDEBCC",colour=NA)+
+  annotate("segment",x=max_x*1.16,xend=max_x*1.16,y=min(y_hap)-.45,yend=max(y_hap)+.45,
            colour="#DE9628",linewidth=.73)+
   geom_tree(linewidth=.32,colour="#435972")+
   geom_tippoint(aes(fill = sp_grp), shape = 21, size = 1.58, color = "white", stroke = 0.20) +
-  geom_tiplab(aes(label = clean_lbl), color="#203548", size = 6 / .pt,
+  geom_tiplab(aes(label = clean_lbl), color="#203548", size = 6.9 / .pt,
               offset = max_x * 0.018, family = fam, show.legend = FALSE) +
   geom_nodepoint(aes(subset = !isTip & !is.na(suppressWarnings(as.numeric(label))) &
                        suppressWarnings(as.numeric(label)) >= 90),
                  size = 1.05, color = "#263F4C", fill = "#263F4C", shape = 16) +
-  annotate("text",x=max_x*.92,y=mean(y_hap),label="Hap4 split   66%",family=fam,size=6.5/.pt,color="#334155")+
+  annotate("text",x=max_x*.99,y=mean(y_hap),label="Hap4 split  66%",family=fam,size=6.5/.pt,color="#334155")+
   geom_treescale(x = 0.02 * max_x, y = 37, width = 0.2, fontsize = s$legend / .pt,
                  linesize = 0.38, color = "#334155", family = fam) +
   scale_fill_manual(values = sp_cols, name = NULL,labels=c("B. rapa (primary)"=expression(italic("B. rapa")~"(primary)"),"B. rapa (nearby)"=expression(italic("B. rapa")~"(nearby)"),"B. oleracea"=expression(italic("B. oleracea")),"B. nigra"=expression(italic("B. nigra")))) +
-  coord_cartesian(xlim = c(0, max_x * 1.45), clip = "off") +
+  coord_cartesian(xlim = c(0, max_x * 1.54), clip = "off") +
   theme_tree() +
   theme(
     legend.position = "inside",
-    legend.position.inside = c(0.80, 0.81),
+    legend.position.inside = c(0.81, 0.81),
     legend.background = element_blank(),
     legend.key = element_blank(),
     legend.text = element_text(size = 5.5, face = "plain", color = "#304858", family = fam),
